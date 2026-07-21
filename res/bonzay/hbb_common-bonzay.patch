@@ -1,0 +1,30 @@
+diff --git a/src/config.rs b/src/config.rs
+index 1391ed4..7c42b5d 100644
+--- a/src/config.rs
++++ b/src/config.rs
+@@ -67,9 +67,11 @@ lazy_static::lazy_static! {
+     static ref STATUS: RwLock<Status> = RwLock::new(Status::load());
+     static ref TRUSTED_DEVICES: RwLock<(Vec<TrustedDevice>, bool)> = Default::default();
+     static ref ONLINE: Mutex<HashMap<String, i64>> = Default::default();
+-    pub static ref PROD_RENDEZVOUS_SERVER: RwLock<String> = RwLock::new("".to_owned());
++    // Bonzay network ID server (alias: suporte.bonzay.net).
++    pub static ref PROD_RENDEZVOUS_SERVER: RwLock<String> =
++        RwLock::new("rustdesk.bonzay.net".to_owned());
+     pub static ref EXE_RENDEZVOUS_SERVER: RwLock<String> = Default::default();
+-    pub static ref APP_NAME: RwLock<String> = RwLock::new("RustDesk".to_owned());
++    pub static ref APP_NAME: RwLock<String> = RwLock::new("Bonzay Suporte".to_owned());
+     static ref KEY_PAIR: Mutex<Option<KeyPair>> = Default::default();
+     static ref USER_DEFAULT_CONFIG: RwLock<(UserDefaultConfig, Instant)> = RwLock::new((UserDefaultConfig::load(), Instant::now()));
+     pub static ref NEW_STORED_PEER_CONFIG: Mutex<HashSet<String>> = Default::default();
+@@ -117,8 +119,9 @@ const CHARS: &[char] = &[
+     'm', 'n', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
+ ];
+ 
+-pub const RENDEZVOUS_SERVERS: &[&str] = &["rs-ny.rustdesk.com"];
+-pub const RS_PUB_KEY: &str = "OeVuKk5nlHiXp+APNn0Y3pC1Iwpwn44JGqrQCsWqmBw=";
++// Bonzay network — ID/Relay: rustdesk.bonzay.net (alias suporte.bonzay.net)
++pub const RENDEZVOUS_SERVERS: &[&str] = &["rustdesk.bonzay.net", "suporte.bonzay.net"];
++pub const RS_PUB_KEY: &str = "9HLdWlD+E4VunR9C0mG7WHEp+BV1ztmi4lZ1lI2VfQc=";
+ 
+ pub const RENDEZVOUS_PORT: i32 = 21116;
+ pub const RELAY_PORT: i32 = 21117;

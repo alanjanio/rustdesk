@@ -2081,6 +2081,23 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
 }
 
 pub fn load_custom_client() {
+    // Bonzay Suporte: brand + lock Network (ID server / key) to Bonzay.
+    *config::APP_NAME.write().unwrap() = "Bonzay Suporte".to_owned();
+    *config::PROD_RENDEZVOUS_SERVER
+        .write()
+        .unwrap() = "rustdesk.bonzay.net".to_owned();
+    {
+        let mut overwrite = config::OVERWRITE_SETTINGS.write().unwrap();
+        overwrite.insert(
+            keys::OPTION_CUSTOM_RENDEZVOUS_SERVER.to_owned(),
+            "rustdesk.bonzay.net".to_owned(),
+        );
+        overwrite.insert(
+            keys::OPTION_KEY.to_owned(),
+            "9HLdWlD+E4VunR9C0mG7WHEp+BV1ztmi4lZ1lI2VfQc=".to_owned(),
+        );
+    }
+
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());

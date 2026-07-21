@@ -1,14 +1,14 @@
 [Desktop Entry]
-Name=RustDesk
+Name=Bonzay Suporte
 GenericName=Remote Desktop
-Comment=Remote Desktop
+Comment=Bonzay Suporte - Desktop Remoto
 Exec=rustdesk %u
 Icon=rustdesk
 Terminal=false
 Type=Application
 StartupNotify=true
 Categories=Network;RemoteAccess;GTK;
-Keywords=internet;linux;dart;rust;remote-control;p2p;teamviewer;rust-lang;rdp;remote-desktop;vnc;
+Keywords=internet;linux;dart;rust;remote-control;p2p;teamviewer;rust-lang;rdp;remote-desktop;vnc;bonzay;suporte;
 Actions=new-window;
 StartupWMClass=rustdesk
 
